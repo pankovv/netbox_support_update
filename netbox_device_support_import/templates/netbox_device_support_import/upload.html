@@ -1,0 +1,16 @@
+{% extends 'base/layout.html' %}
+{% load form_helpers %}
+{% block title %}Device Support Import{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 class="card-header">Upload device support data</h2>
+  <div class="card-body">
+    <p>Upload a UTF-8 CSV or XLSX file. No data is changed until column mapping is confirmed.</p>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% render_form form %}
+      <button class="btn btn-primary" type="submit">Upload and map columns</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netbox-device-support-import"
+version = "0.1.0"
+description = "CSV/XLSX device support data importer for NetBox"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["openpyxl>=3.1"]
+
+[tool.setuptools.packages.find]
+include = ["netbox_device_support_import*"]
+
+[tool.setuptools.package-data]
+netbox_device_support_import = ["templates/**/*.html"]

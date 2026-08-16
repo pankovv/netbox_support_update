@@ -1,0 +1,25 @@
+{% extends 'base/layout.html' %}
+{% load form_helpers %}
+{% block title %}Map columns{% endblock %}
+{% block content %}
+<div class="card mb-3">
+  <h2 class="card-header">Map columns for {{ run.original_filename }}</h2>
+  <div class="card-body">
+    <p>Serial number is required and is used to find an existing NetBox device. Unmapped fields are not changed.</p>
+    <form method="post">
+      {% csrf_token %}
+      {% render_form form %}
+      <button class="btn btn-primary" type="submit">Confirm and start import</button>
+    </form>
+  </div>
+</div>
+<div class="card">
+  <h2 class="card-header">File preview</h2>
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead><tr>{% for header in headers %}<th>{{ header }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in samples %}<tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
