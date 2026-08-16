@@ -1,10 +1,9 @@
 # NetBox Device Support Import
 
 A NetBox 4.3 plugin for updating device support metadata from CSV and XLSX
-files. The standard `Device.serial` field is the lookup key. Support fields are
-stored in a `DeviceSupportData` model linked to `Device` by a `OneToOneField`.
-This avoids unsupported changes to NetBox core models and keeps the data
-available on each device page.
+files. The standard `Device.serial` field is the lookup key. Support values are stored in standard NetBox Custom Fields assigned to the
+`Device` model. The plugin creates any missing fields during migration and does
+not modify NetBox core models.
 
 ## Features
 
@@ -14,7 +13,7 @@ available on each device page.
 - case-insensitive serial lookup and no device creation;
 - row validation and persistent updated/skipped/error report;
 - import access restricted to users with `dcim.change_device`;
-- support information panel on the standard Device detail page.
+- values displayed and editable through the standard Device Custom Fields UI.
 
 Mapped blank cells clear the corresponding support field. Unmapped fields are
 left unchanged. Supported date formats are `YYYY-MM-DD`, `DD.MM.YYYY`,

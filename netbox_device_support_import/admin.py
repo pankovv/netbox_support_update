@@ -1,8 +1,7 @@
 from django.contrib import admin
 
-from .models import DeviceSupportData, ImportLog, ImportRun
+from .models import ImportLog, ImportRun
 
 
-admin.site.register(DeviceSupportData)
 admin.site.register(ImportRun)
 admin.site.register(ImportLog)

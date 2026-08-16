@@ -9,8 +9,9 @@ from django.utils import timezone
 from openpyxl import load_workbook
 
 from dcim.models import Device
+from extras.models import CustomField
 
-from .models import DeviceSupportData, ImportLog, ImportRun
+from .models import ImportLog, ImportRun
 
 
 TARGET_FIELDS = {
@@ -133,6 +134,12 @@ def parse_date(value):
 class ImportProcessor:
     def __init__(self, run_id):
         self.run = ImportRun.objects.get(pk=run_id)
+        self.custom_fields = {
+            field.name: field
+            for field in CustomField.objects.get_for_model(Device).filter(
+                name__in=TARGET_FIELDS
+            )
+        }
 
     def log(self, level, message, row_number=None, serial=""):
         ImportLog.objects.create(
@@ -224,12 +231,21 @@ class ImportProcessor:
             raise ValidationError("Multiple devices have this serial number.")
         device = matches.first()
         device.serial = serial
-        device.full_clean()
-        device.save(update_fields=("serial",))
-
-        support, _ = DeviceSupportData.objects.get_or_create(device=device)
+        missing_fields = set(values) - {"serial"} - set(self.custom_fields)
+        if missing_fields:
+            missing = ", ".join(sorted(missing_fields))
+            raise ValidationError(f"Device Custom Fields are missing: {missing}.")
         if "support_end_date" in values:
-            support.support_end_date = parse_date(values["support_end_date"])
+            parsed_date = parse_date(values["support_end_date"])
+            custom_field = self.custom_fields["support_end_date"]
+            if parsed_date is None:
+                device.custom_field_data["support_end_date"] = None
+            elif custom_field.type == "date":
+                device.custom_field_data["support_end_date"] = parsed_date.isoformat()
+            else:
+                device.custom_field_data["support_end_date"] = cell_text(
+                    values["support_end_date"]
+                )
         for field in TEXT_FIELDS:
             if field not in values:
                 continue
@@ -238,7 +254,7 @@ class ImportProcessor:
                 raise ValidationError(
                     f"{TARGET_FIELDS[field]} exceeds 200 characters."
                 )
-            setattr(support, field, value)
-        support.full_clean()
-        support.save()
+            device.custom_field_data[field] = value
+        device.full_clean()
+        device.save(update_fields=("serial", "custom_field_data"))
         self.run.updated_count += 1

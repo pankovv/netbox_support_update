@@ -4,7 +4,7 @@ from django.test import TestCase
 from dcim.models import Device, DeviceRole, DeviceType, Manufacturer, Site
 
 from netbox_device_support_import.importer import ImportProcessor
-from netbox_device_support_import.models import DeviceSupportData, ImportRun
+from netbox_device_support_import.models import ImportRun
 
 
 class ImportProcessorTests(TestCase):
@@ -42,8 +42,9 @@ class ImportProcessorTests(TestCase):
         self.assertEqual(Device.objects.count(), 1)
         self.device.refresh_from_db()
         self.assertEqual(self.device.serial, "abc123")
-        support = DeviceSupportData.objects.get(device=self.device)
-        self.assertEqual(support.support_type, "Premium")
+        self.assertEqual(
+            self.device.custom_field_data["support_type"], "Premium"
+        )
         self.assertEqual(self.processor.run.updated_count, 1)
 
     def test_missing_device_is_skipped(self):

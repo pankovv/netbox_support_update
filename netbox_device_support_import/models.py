@@ -3,28 +3,6 @@ from django.core.validators import FileExtensionValidator
 from django.db import models
 from django.urls import reverse
 
-from dcim.models import Device
-
-
-class DeviceSupportData(models.Model):
-    device = models.OneToOneField(
-        Device, on_delete=models.CASCADE, related_name="support_data"
-    )
-    support_end_date = models.DateField(blank=True, null=True)
-    support_type = models.CharField(max_length=200, blank=True)
-    support_contract = models.CharField(max_length=200, blank=True)
-    support_service_type = models.CharField(max_length=200, blank=True)
-    distributor = models.CharField(max_length=200, blank=True)
-    last_updated = models.DateTimeField(auto_now=True)
-
-    class Meta:
-        ordering = ("device__name",)
-        verbose_name = "device support data"
-        verbose_name_plural = "device support data"
-
-    def __str__(self):
-        return f"Support data for {self.device}"
-
 
 class ImportRun(models.Model):
     class Status(models.TextChoices):
