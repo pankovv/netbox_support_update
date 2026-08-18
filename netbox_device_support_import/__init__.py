@@ -5,7 +5,7 @@ class DeviceSupportImportConfig(PluginConfig):
     name = "netbox_device_support_import"
     verbose_name = "Device Support Import"
     description = "Import device support data from CSV and XLSX files"
-    version = "0.2.0"
+    version = "0.3.0"
     base_url = "device-support-import"
     min_version = "4.3.0"
 

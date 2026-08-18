@@ -17,9 +17,10 @@ from .models import ImportLog, ImportRun
 TARGET_FIELDS = {
     "serial": "Serial number",
     "support_end_date": "Support end date",
-    "support_type": "Support type",
+    "support_service_card": "Service Card",
     "support_contract": "Support contract",
     "support_service_type": "Support service type",
+    "support_type": "Support type",
     "distributor": "Distributor",
 }
 TEXT_FIELDS = tuple(

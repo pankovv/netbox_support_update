@@ -55,9 +55,10 @@ Column names are arbitrary because the GUI maps them. Available targets are:
 
 - `serial` (required lookup key);
 - `support_end_date`;
-- `support_type`;
+- `support_service_card`;
 - `support_contract`;
 - `support_service_type`;
+- `support_type`;
 - `distributor`.
 
 ## Checks

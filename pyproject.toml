@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "netbox-device-support-import"
-version = "0.2.0"
+version = "0.3.0"
 description = "CSV/XLSX device support data importer for NetBox"
 readme = "README.md"
 requires-python = ">=3.10"
